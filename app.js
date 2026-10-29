@@ -1,9 +1,9 @@
 // app.js
-// ============================================================
+// 
 // SECTION 1: TOKENIZER
 // Breaks raw source code into structured line-by-line tokens.
 // Every rule reads from this token array.
-// ============================================================
+
 
 function tokenizeCode(sourceCode) {
   const rawLines = sourceCode.split("\n");
@@ -33,11 +33,11 @@ function tokenizeCode(sourceCode) {
   return tokens;
 }
 
-// ============================================================
+
 // SECTION 2: DETECT INDENT UNIT
 // Figures out whether the code uses 2 spaces, 4 spaces, or tabs.
 // This is critical for nesting detection to work on any code.
-// ============================================================
+
 
 function detectIndentUnit(tokens) {
   // Look at all non-empty, non-comment lines
@@ -57,7 +57,6 @@ function detectIndentUnit(tokens) {
   return smallestIndent;
 }
 
-// ============================================================
 // SECTION 3: EXTRACT STRUCTURES
 // Walks through tokens and pulls out:
 //   - All variable assignments
@@ -66,7 +65,7 @@ function detectIndentUnit(tokens) {
 //   - All if/elif/else blocks
 // This is generic. It does not care WHAT the variables or
 // functions are named. It just finds the patterns.
-// ============================================================
+
 
 function extractStructures(tokens, indentUnit) {
   const structures = {
@@ -218,12 +217,12 @@ function extractStructures(tokens, indentUnit) {
   return structures;
 }
 
-// ============================================================
+
 // SECTION 4: RULES
 // Each rule is a standalone function.
 // Input: tokens, structures, indentUnit, raw source code
 // Output: an array of issue objects (may be empty)
-// ============================================================
+
 
 // ── RULE 1: Unused Variables ──────────────────────────────
 // Detects any variable that is assigned but never referenced
