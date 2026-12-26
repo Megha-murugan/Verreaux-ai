@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Code Review Tool</title>
+    <title>Code Review Tool — Human-in-the-Loop</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -10,10 +10,21 @@
 <h1>AI-Assisted but Human-Verified Code Review Tool</h1>
 
 <div class="container">
+  <!-- INPUT -->
+  <section class="input-section">
+    <label for="languageSelect">Programming Language</label>
+    <select id="languageSelect">
+      <option value="python" selected>Python</option>
+    </select>
     <h2>Submit Your Code</h2>
 
     <form onsubmit="return submitCode()">
-        <textarea id="codeInput" placeholder="Paste your source code here..." required></textarea>
+        <textarea id="codeInput"  spellcheck="false" placeholder="def example(items):
+    total = 0
+    unused = 'hello'
+    for i in range(len(items)):
+        total = total + items[i]
+    return total" required></textarea>
         <br>
         <button type="submit">Review Code</button>
     </form>
@@ -35,38 +46,6 @@ function submitCode() {
 }
 </script>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Code Review Tool — Human-in-the-Loop</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-<div class="container">
-
-  <!-- HEADER -->
-  <header>
-    <h1>🔍 Code Review Tool</h1>
-    <p class="subtitle">Static Analysis with Human-in-the-Loop Verification</p>
-  </header>
-
-  <!-- INPUT -->
-  <section class="input-section">
-    <label for="languageSelect">Programming Language</label>
-    <select id="languageSelect">
-      <option value="python" selected>Python</option>
-    </select>
-
-    <label for="codeInput">Paste Source Code</label>
-    <textarea id="codeInput" spellcheck="false" placeholder="def example(items):
-    total = 0
-    unused = 'hello'
-    for i in range(len(items)):
-        total = total + items[i]
-    return total"></textarea>
-
-    <button id="reviewBtn">▶ Run Code Review</button>
-  </section>
 
   <!-- SUMMARY -->
   <div id="summaryBar" class="summary-bar hidden">
