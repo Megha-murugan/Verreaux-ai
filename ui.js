@@ -4,7 +4,7 @@
 
 let currentIssues = [];
 
-// ── Main button: Run Code Review ──────────────────────────
+// ── Main button: Run Code Review ───
 document.getElementById("reviewBtn").addEventListener("click", function() {
   const code = document.getElementById("codeInput").value;
 
@@ -45,7 +45,7 @@ document.getElementById("reviewBtn").addEventListener("click", function() {
   updateSummary();
 });
 
-// ── Accept ────────────────────────────────────────────────
+// ── Accept ───
 function handleAccept(issueId) {
   const issue = currentIssues.find(function(i) { return i.id === issueId; });
   if (!issue || issue.humanStatus !== "Pending") return;
@@ -62,8 +62,8 @@ function handleAccept(issueId) {
   updateSummary();
 }
 
-// ── Reject: show the reason input first ───────────────────
-function handleReject(issueId) {
+// ── Reject: show the reason input first ──
+ function handleReject(issueId) {
   const issue = currentIssues.find(function(i) { return i.id === issueId; });
   if (!issue || issue.humanStatus !== "Pending") return;
 
@@ -73,7 +73,7 @@ function handleReject(issueId) {
   document.getElementById("rejection-reason-" + issueId).focus();
 }
 
-// ── Confirm Rejection after typing reason ─────────────────
+// ── Confirm Rejection after typing reason ──
 function confirmReject(issueId) {
   const reasonInput = document.getElementById("rejection-reason-" + issueId);
   const reason = reasonInput.value.trim();
@@ -100,7 +100,7 @@ function confirmReject(issueId) {
   updateSummary();
 }
 
-// ── Finalize Report ───────────────────────────────────────
+// ── Finalize Report ──
 document.getElementById("finalizeBtn").addEventListener("click", function() {
   const html = renderFinalReport(currentIssues);
   document.getElementById("finalReportContent").innerHTML = html;
@@ -110,7 +110,7 @@ document.getElementById("finalizeBtn").addEventListener("click", function() {
   document.getElementById("finalReport").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-// ── Helpers ───────────────────────────────────────────────
+// ── Helpers ──
 
 function lockButtons(issueId) {
   const container = document.getElementById("actions-" + issueId);
