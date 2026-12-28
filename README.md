@@ -1,4 +1,4 @@
-# Verraux AI { AI-Assisted but Human-Verified Code Review Tool }
+# Verreaux AI { AI-Assisted but Human-Verified Code Review Tool }
 
 A browser-based tool that reviews Python code with custom rule-based static analysis. The submitted code is never executed, and a human reviewer accepts or rejects each suggestion.
 
