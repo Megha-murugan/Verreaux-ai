@@ -6,48 +6,17 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<body>
 <h1>AI-Assisted but Human-Verified Code Review Tool</h1>
 
 <div class="container">
-  <!-- INPUT -->
   <section class="input-section">
-    <label for="languageSelect">Programming Language</label>
-    <select id="languageSelect">
-      <option value="python" selected>Python</option>
-    </select>
-    <h2>Submit Your Code</h2>
+    <h2>Submit Your Code (Python)</h2>
+    <textarea id="codeInput" spellcheck="false" rows="12" placeholder="Paste Python code here"></textarea>
+    <br>
+    <button type="button" id="reviewBtn">Review Code</button>
+  </section>
 
-    <form onsubmit="return submitCode()">
-        <textarea id="codeInput"  spellcheck="false" placeholder="def example(items):
-    total = 0
-    unused = 'hello'
-    for i in range(len(items)):
-        total = total + items[i]
-    return total" required></textarea>
-        <br>
-        <button type="submit">Review Code</button>
-    </form>
-</div>
-<div class="brand">verreaux-ai</div>
-
-<script>
-function submitCode() {
-    let code = document.getElementById("codeInput").value;
-    if (code.trim() === "") {
-        alert("Please enter some code to analyze.");
-        return false;
-    }
-    // Store the code in sessionStorage
-    sessionStorage.setItem("codeToReview", code);
-    // Redirect to results page
-    window.location.href = "frontend-op.html";
-    return false;
-}
-</script>
-
-
-  <!-- SUMMARY -->
   <div id="summaryBar" class="summary-bar hidden">
     <span id="totalCount"></span>
     <span id="pendingCount"></span>
@@ -55,26 +24,22 @@ function submitCode() {
     <span id="rejectedCount"></span>
   </div>
 
-  <!-- ISSUES REPORT -->
   <section id="reportSection" class="report-section hidden">
-    <h2>📋 Review Report</h2>
+    <h2>Review Report</h2>
     <div id="reportContainer"></div>
-    <button id="finalizeBtn" class="finalize-btn hidden">📄 Finalize Report</button>
+    <button id="finalizeBtn" class="finalize-btn hidden">Finalize Report</button>
   </section>
 
-  <!-- FINAL REPORT -->
   <section id="finalReport" class="final-report hidden">
-    <h2>📄 Final Review Report — Human Decisions</h2>
+    <h2>Final Review Report: Human Decisions</h2>
     <div id="finalReportContent"></div>
   </section>
-
 </div>
 
-<!-- Scripts in dependency order -->
+<div class="brand">verreaux-ai</div>
+
 <script src="app.js"></script>
 <script src="reporter.js"></script>
 <script src="ui.js"></script>
-
-
 </body>
 </html>

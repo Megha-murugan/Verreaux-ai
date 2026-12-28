@@ -224,7 +224,7 @@ function extractStructures(tokens, indentUnit) {
 // Output: an array of issue objects (may be empty)
 
 
-// ── RULE 1: Unused Variables ──────────────────────────────
+// ── RULE 1: Unused Variables 
 // Detects any variable that is assigned but never referenced
 // anywhere else in the code. Works on ANY variable name.
 
@@ -294,7 +294,7 @@ function ruleUnusedVariables(tokens, structures) {
   return issues;
 }
 
-// ── RULE 2: Redundant Loop (executes only once) ──────────
+// ── RULE 2: Redundant Loop (executes only once) 
 // Detects any for loop that iterates over range(1),
 // range(0,1), or any single-element literal like [value].
 // Works on any code — no hardcoded assumptions.
@@ -345,7 +345,7 @@ function ruleRedundantLoop(tokens, structures) {
   return issues;
 }
 
-// ── RULE 3: Excessive Nesting Depth ──────────────────────
+// ── RULE 3: Excessive Nesting Depth 
 // Detects when code goes deeper than MAX_DEPTH levels.
 // Counts nesting from loops AND conditionals combined.
 // Works on any code structure — loops inside ifs, ifs inside loops, etc.
@@ -410,7 +410,7 @@ function createNestingIssue(block, maxDepth) {
   };
 }
 
-// ── RULE 4: Overly Long Functions ────────────────────────
+// ── RULE 4: Overly Long Functions 
 // Detects any function whose body exceeds MAX_LINES.
 // Counts only non-empty, non-comment lines inside the function.
 // Works on any function name and any length.
@@ -452,7 +452,7 @@ function ruleFunctionLength(tokens, structures) {
   return issues;
 }
 
-// ── RULE 5: Using range(len(...)) ─────────────────────────
+// ── RULE 5: Using range(len(...)) 
 // Detects the anti-pattern "for i in range(len(x))"
 // In Python, iterating directly over the collection is preferred
 // unless the index is actually needed elsewhere.
@@ -543,7 +543,7 @@ function ruleRangeLenUsage(tokens, structures) {
   return issues;
 }
 
-// ── RULE 6: Unused Loop Variable ─────────────────────────
+// ── RULE 6: Unused Loop Variable 
 // If a for loop declares a variable but never uses it
 // inside the loop body, flag it. The convention in Python
 // is to use underscore _ for throwaway loop variables.
@@ -609,11 +609,11 @@ function ruleUnusedLoopVariable(tokens, structures) {
   return issues;
 }
 
-// ============================================================
+
 // SECTION 5: ANALYZER
 // Runs the tokenizer, extractor, and all rules.
 // Returns the final array of issues ready for Person B.
-// ============================================================
+
 
 function analyzeCode(sourceCode) {
   // Step 1: Tokenize

@@ -1,3 +1,8 @@
+  /** 
+   * 
+   * Earlier JavaScript-review prototype. Not used by the current app. 
+   
+
   // This array stores all the issues we find each issues is an object  
 
   let allIssues = [];
@@ -366,3 +371,4 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 // End of web.js
+****/
